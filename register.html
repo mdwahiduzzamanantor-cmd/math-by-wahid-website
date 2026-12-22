@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - MATH BY WAHID</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>MATH BY WAHID</h1>
+        <p>Create Your Student Account</p>
+    </header>
+
+    <section class="hero">
+        <h2>Student Registration</h2>
+
+        <form id="registerForm">
+
+            <input type="text" id="name"
+                placeholder="Enter Your Name" required>
+
+            <br><br>
+
+            <input type="tel" id="mobile"
+                placeholder="Enter Mobile Number"
+                pattern="01[3-9][0-9]{8}"
+                title="Enter a valid 11-digit Bangladeshi mobile number"
+                required>
+
+            <br><br>
+
+            <input type="password" id="password"
+                placeholder="Create Password"
+                minlength="6" required>
+
+            <br><br>
+
+            <button type="submit" class="btn">
+                Register
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p>Already have an account?</p>
+        <a href="login.html">Login Here</a>
+    </section>
+
+    <script type="module" src="js/register.js"></script>
+
+</body>
+</html>
