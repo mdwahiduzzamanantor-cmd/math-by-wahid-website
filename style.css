@@ -1,0 +1,654 @@
+
+/* =========================
+   BASIC SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #28213a;
+    line-height: 1.6;
+}
+
+:root {
+    --purple: #6535a5;
+    --dark-purple: #43216f;
+    --light-purple: #f5f0ff;
+    --yellow: #ffda65;
+    --white: #ffffff;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-padding {
+    padding: 85px 0;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    background: white;
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--dark-purple);
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #514963;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+}
+
+.nav-btn {
+    background: var(--purple);
+    color: white;
+    padding: 11px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    background: var(--light-purple);
+    padding: 75px 0;
+    overflow: hidden;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 {
+    color: var(--dark-purple);
+    font-size: 53px;
+    line-height: 1.17;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 span {
+    color: var(--purple);
+}
+
+.hero-content > p {
+    color: #6d6479;
+    font-size: 16px;
+    max-width: 490px;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 13px 23px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: var(--purple);
+    color: white;
+}
+
+.secondary-btn {
+    border: 1px solid var(--purple);
+    color: var(--purple);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 40px;
+}
+
+.hero-stats h3 {
+    font-size: 24px;
+    color: var(--dark-purple);
+}
+
+.hero-stats p {
+    font-size: 11px;
+    color: #756c82;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(65,30,100,0.15);
+}
+
+.image-card {
+    position: absolute;
+    bottom: 25px;
+    left: -25px;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.image-card h3 {
+    color: var(--dark-purple);
+    font-size: 17px;
+}
+
+.image-card p {
+    color: #777;
+    font-size: 12px;
+}
+
+
+/* =========================
+   SECTION HEADING
+========================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    color: var(--dark-purple);
+    margin: 8px 0;
+}
+
+.section-heading p {
+    color: #81798c;
+    font-size: 14px;
+}
+
+
+/* =========================
+   COURSES
+========================= */
+
+.courses {
+    background: white;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.course-card {
+    padding: 28px;
+    border: 1px solid #eee8f7;
+    border-radius: 15px;
+    background: white;
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(85,45,130,0.12);
+    border-color: var(--purple);
+}
+
+.course-icon {
+    width: 55px;
+    height: 55px;
+    background: var(--light-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.course-card h3 {
+    color: var(--dark-purple);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.course-card p {
+    color: #81798c;
+    font-size: 13px;
+    min-height: 45px;
+}
+
+.course-card a {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--purple);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   ADMISSION
+========================= */
+
+.admission {
+    background: var(--dark-purple);
+}
+
+.admission-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.admission-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.admission-content > span {
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.admission-content h2 {
+    color: white;
+    font-size: 36px;
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+.admission-content p {
+    color: #ddd1ee;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.admission-content ul {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.admission-content li {
+    color: white;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.yellow-btn {
+    display: inline-block;
+    padding: 13px 23px;
+    background: var(--yellow);
+    color: var(--dark-purple);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   FACILITIES
+========================= */
+
+.facilities {
+    background: #faf8ff;
+}
+
+.facility-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.facility-card {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(70,30,110,0.05);
+}
+
+.facility-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.facility-card h3 {
+    color: var(--dark-purple);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.facility-card p {
+    color: #81798c;
+    font-size: 12px;
+}
+
+
+/* =========================
+   NOTICE BOARD
+========================= */
+
+.notice-section {
+    background: white;
+}
+
+.notice-box {
+    max-width: 800px;
+    margin: auto;
+    border: 1px solid #eee8f7;
+    border-radius: 15px;
+    padding: 10px 25px;
+}
+
+.notice-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eee8f7;
+}
+
+.notice-item:last-child {
+    border-bottom: none;
+}
+
+.notice-date {
+    background: var(--light-purple);
+    color: var(--purple);
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.notice-item p {
+    color: #514963;
+    font-size: 14px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    background: #281440;
+    padding-top: 55px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 45px;
+}
+
+.footer-about h2 {
+    color: white;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.footer-about h2 span {
+    color: var(--yellow);
+}
+
+.footer-about p {
+    color: #c8badb;
+    font-size: 13px;
+    max-width: 350px;
+}
+
+.footer-links h3 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.footer-links a {
+    display: block;
+    color: #c8badb;
+    text-decoration: none;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.footer-links a:hover {
+    color: var(--yellow);
+}
+
+.copyright {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #49335e;
+}
+
+.copyright p {
+    color: #c8badb;
+    font-size: 12px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .facility-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-container,
+    .admission-container {
+        gap: 30px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px 5%;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero-container,
+    .admission-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 50px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 39px;
+    }
+
+    .hero-image img {
+        height: 300px;
+    }
+
+    .image-card {
+        left: 10px;
+    }
+
+    .admission-content h2 {
+        font-size: 30px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .section-padding {
+        padding: 60px 0;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-stats {
+        gap: 18px;
+    }
+
+    .hero-stats h3 {
+        font-size: 20px;
+    }
+
+    .course-grid,
+    .facility-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .notice-box {
+        padding: 10px 15px;
+    }
+
+    .notice-item {
+        gap: 10px;
+    }
+
+}
