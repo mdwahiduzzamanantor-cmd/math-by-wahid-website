@@ -1,73 +1,86 @@
 
 // =====================================
 // MATH BY WAHID - SSC PORTAL
-// Public PDF Notes + Online Exams
+// Automatic PDF Notes + Online Exams
 // =====================================
 
+// ---------- PDF REPOSITORY ----------
 
-// ---------- PUBLIC PDF LIST ----------
+const PDF_API =
+"https://api.github.com/repos/mdwahiduzzamanantor-cmd/math-by-wahid-pdfs/contents/";
 
-const pdfNotes = [
-    {
-        title: "General Math",
-        date: "December 2026",
-        link: "https://raw.githubusercontent.com/mdwahiduzzamanantor-cmd/math-by-wahid-pdfs/main/General%20Math.pdf"
-    }
-];
-
+const PDF_RAW =
+"https://raw.githubusercontent.com/mdwahiduzzamanantor-cmd/math-by-wahid-pdfs/main/";
 
 // ---------- SHOW PDF LIST ----------
 
-function showPDFs() {
+async function showPDFs() {
 
     const pdfList = document.getElementById("pdfList");
 
     if (!pdfList) return;
 
-    pdfList.textContent = "";
+    pdfList.textContent = "Loading PDF notes...";
 
-    pdfNotes.forEach(function (pdf) {
+    try {
 
-        const item = document.createElement("div");
-        item.className = "resource-item";
+        const response = await fetch(PDF_API);
 
-        const title = document.createElement("h3");
-        title.textContent = pdf.title;
+        if (!response.ok) {
+            throw new Error("Could not load PDF list.");
+        }
 
-        const date = document.createElement("p");
-        date.textContent = "Uploaded: " + pdf.date;
+        const files = await response.json();
 
-        const viewButton = document.createElement("button");
-        viewButton.className = "ssc-btn";
-        viewButton.textContent = "View";
+        pdfList.textContent = "";
 
-        viewButton.addEventListener("click", function () {
-            window.open(pdf.link, "_blank", "noopener,noreferrer");
+        const pdfFiles = files.filter(function(file) {
+            return file.type === "file" &&
+                   file.name.toLowerCase().endsWith(".pdf");
         });
 
-        const downloadButton = document.createElement("button");
-        downloadButton.className = "ssc-btn";
-        downloadButton.textContent = "Download";
+        if (pdfFiles.length === 0) {
+            pdfList.textContent = "No PDF notes available.";
+            return;
+        }
 
-        downloadButton.addEventListener("click", function () {
+        pdfFiles.forEach(function(pdf) {
 
-            const link = document.createElement("a");
+            const item = document.createElement("div");
+            item.className = "resource-item";
 
-            link.href = pdf.link;
-            link.download = "General Math.pdf";
+            const title = document.createElement("h3");
+            title.textContent = pdf.name.replace(/\.pdf$/i, "");
 
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
+            const viewButton = document.createElement("button");
+            viewButton.className = "ssc-btn";
+            viewButton.textContent = "View";
+
+            viewButton.addEventListener("click", function() {
+                window.open(pdf.download_url, "_blank", "noopener,noreferrer");
+            });
+
+            const downloadButton = document.createElement("button");
+            downloadButton.className = "ssc-btn";
+            downloadButton.textContent = "Download";
+
+            downloadButton.addEventListener("click", function() {
+                window.open(pdf.download_url, "_blank", "noopener,noreferrer");
+            });
+
+            item.append(title, viewButton, downloadButton);
+            pdfList.appendChild(item);
 
         });
 
-        item.append(title, date, viewButton, downloadButton);
+    } catch (error) {
 
-        pdfList.appendChild(item);
+        pdfList.textContent =
+        "PDF notes could not be loaded. Please try again later.";
 
-    });
+        console.error(error);
 
+    }
 }
 
 
@@ -76,6 +89,7 @@ function showPDFs() {
 const examTitle = document.getElementById("examTitle");
 const examLink = document.getElementById("examLink");
 const examList = document.getElementById("examList");
+const addExamButton = document.getElementById("addExam");
 
 let exams = [];
 
@@ -89,43 +103,49 @@ try {
 
 // ---------- ADD EXAM LINK ----------
 
-document.getElementById("addExam").addEventListener("click", function () {
+if (addExamButton) {
 
-    const title = examTitle.value.trim();
-    const link = examLink.value.trim();
+    addExamButton.addEventListener("click", function() {
 
-    if (!title || !link) {
-        alert("Please enter exam title and link.");
-        return;
-    }
+        const title = examTitle.value.trim();
+        const link = examLink.value.trim();
 
-    let parsedURL;
+        if (!title || !link) {
+            alert("Please enter exam title and link.");
+            return;
+        }
 
-    try {
-        parsedURL = new URL(link);
-    } catch {
-        alert("Please enter a valid URL.");
-        return;
-    }
+        let parsedURL;
 
-    if (parsedURL.protocol !== "https:" && parsedURL.protocol !== "http:") {
-        alert("Only HTTP or HTTPS links are allowed.");
-        return;
-    }
+        try {
+            parsedURL = new URL(link);
+        } catch {
+            alert("Please enter a valid URL.");
+            return;
+        }
 
-    exams.push({
-        id: Date.now(),
-        title: title,
-        link: parsedURL.href
+        if (parsedURL.protocol !== "https:" &&
+            parsedURL.protocol !== "http:") {
+            alert("Only HTTP or HTTPS links are allowed.");
+            return;
+        }
+
+        exams.push({
+            id: Date.now(),
+            title: title,
+            link: parsedURL.href
+        });
+
+        saveExams();
+
+        examTitle.value = "";
+        examLink.value = "";
+
+        showExams();
+
     });
 
-    saveExams();
-
-    examTitle.value = "";
-    examLink.value = "";
-
-    showExams();
-});
+}
 
 
 // ---------- SAVE EXAMS ----------
@@ -139,6 +159,8 @@ function saveExams() {
 
 function showExams() {
 
+    if (!examList) return;
+
     examList.textContent = "";
 
     if (exams.length === 0) {
@@ -146,7 +168,7 @@ function showExams() {
         return;
     }
 
-    exams.forEach(function (exam) {
+    exams.forEach(function(exam) {
 
         const item = document.createElement("div");
         item.className = "resource-item";
@@ -158,7 +180,7 @@ function showExams() {
         openButton.className = "ssc-btn";
         openButton.textContent = "Open Exam";
 
-        openButton.addEventListener("click", function () {
+        openButton.addEventListener("click", function() {
             window.open(exam.link, "_blank", "noopener,noreferrer");
         });
 
@@ -166,7 +188,7 @@ function showExams() {
         deleteButton.className = "ssc-btn delete-btn";
         deleteButton.textContent = "Delete";
 
-        deleteButton.addEventListener("click", function () {
+        deleteButton.addEventListener("click", function() {
             deleteExam(exam.id);
         });
 
@@ -174,6 +196,7 @@ function showExams() {
         examList.appendChild(item);
 
     });
+
 }
 
 
@@ -183,12 +206,13 @@ function deleteExam(id) {
 
     if (!confirm("Do you want to delete this exam link?")) return;
 
-    exams = exams.filter(function (exam) {
+    exams = exams.filter(function(exam) {
         return exam.id !== id;
     });
 
     saveExams();
     showExams();
+
 }
 
 
