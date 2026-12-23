@@ -4,35 +4,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>SSC Learning Portal | MATH BY WAHID</title>
-  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="stylesheet" href="style.css">
 
   <style>
-    .ssc-hero {
-      background: linear-gradient(135deg, #5424a8, #8246d9);
-      color: white;
-      padding: 50px 20px;
-      text-align: center;
-      border-radius: 15px;
-      margin: 25px 0;
+    :root {
+      --navy: #10264a;
+      --dark-navy: #081a35;
+      --yellow: #ffc928;
+      --light-bg: #f5f7fb;
     }
 
-    .ssc-hero h1 { font-size: 36px; }
+    body {
+      background: var(--light-bg);
+    }
+
+    .ssc-hero {
+      background: linear-gradient(135deg, var(--dark-navy), #244b7c);
+      color: white;
+      padding: 55px 20px;
+      text-align: center;
+      border-radius: 16px;
+      margin: 30px 0;
+    }
+
+    .ssc-hero h1 {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .ssc-hero p {
+      color: #e5eaf2;
+      margin: 8px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--dark-navy);
+      text-decoration: none;
+      padding: 11px 22px;
+      border-radius: 7px;
+      font-weight: bold;
+      margin-top: 18px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin: 35px 0 10px;
+      color: var(--navy);
+    }
 
     .ssc-options {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 22px;
-      margin: 35px 0;
+      margin: 30px 0;
     }
 
     .ssc-option {
       background: white;
-      padding: 35px 20px;
+      padding: 32px 22px;
       text-align: center;
-      border-radius: 15px;
-      box-shadow: 0 3px 15px #00000012;
-      border: 1px solid #eee;
+      border-radius: 14px;
+      border: 1px solid #e5eaf2;
+      box-shadow: 0 4px 18px #10264a12;
     }
 
     .ssc-option .symbol {
@@ -40,59 +78,103 @@
       margin-bottom: 12px;
     }
 
-    .ssc-option h2 { color: #5424a8; }
+    .ssc-option h2 {
+      color: var(--navy);
+    }
 
-    .ssc-option button {
-      background: #642bb5;
+    .ssc-option p {
+      color: #667085;
+    }
+
+    .ssc-option button,
+    .ssc-btn {
+      background: var(--navy);
       color: white;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border: none;
       border-radius: 7px;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    .ssc-option button:hover,
+    .ssc-btn:hover {
+      background: #244b7c;
     }
 
     .ssc-section {
       background: white;
-      padding: 25px;
-      border-radius: 12px;
+      padding: 28px;
+      border-radius: 14px;
       margin: 25px 0;
-      box-shadow: 0 3px 15px #00000012;
+      box-shadow: 0 4px 18px #10264a12;
+      border: 1px solid #e5eaf2;
+    }
+
+    .ssc-section h2 {
+      color: var(--navy);
+      border-bottom: 3px solid var(--yellow);
+      padding-bottom: 12px;
+    }
+
+    .ssc-section label {
+      display: block;
+      color: var(--navy);
+      font-weight: 600;
+      margin-top: 15px;
     }
 
     .ssc-section input {
       width: 100%;
-      padding: 12px;
-      margin: 8px 0 15px;
-      border: 1px solid #ddd;
+      padding: 13px;
+      margin: 8px 0;
+      border: 1px solid #d8deea;
       border-radius: 7px;
       box-sizing: border-box;
+      font-size: 15px;
     }
-
-    .ssc-btn {
-      background: #642bb5;
-      color: white;
-      padding: 11px 18px;
-      border: none;
-      border-radius: 7px;
-      cursor: pointer;
-      margin: 5px;
-    }
-
-    .delete-btn { background: #d93636; }
 
     .resource-item {
-      background: #faf8ff;
-      padding: 15px;
+      background: #f5f7fb;
+      padding: 17px;
       border-radius: 10px;
       margin: 12px 0;
-      border: 1px solid #eee;
+      border-left: 4px solid var(--yellow);
     }
 
-    .hidden { display: none; }
+    .delete-btn {
+      background: #d93636;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #pdfMessage {
+      margin-top: 12px;
+    }
+
+    footer {
+      background: var(--dark-navy);
+      color: white;
+      text-align: center;
+      padding: 22px;
+      margin-top: 45px;
+    }
 
     @media(max-width: 600px) {
-      .ssc-hero h1 { font-size: 28px; }
+      .ssc-hero {
+        padding: 40px 15px;
+      }
+
+      .ssc-hero h1 {
+        font-size: 27px;
+      }
+
+      .ssc-section {
+        padding: 20px 15px;
+      }
     }
   </style>
 </head>
@@ -102,6 +184,7 @@
   <header class="navbar">
     <div class="container">
       <a href="index.html" class="logo">MATH BY WAHID</a>
+
       <nav>
         <a href="index.html">Home</a>
       </nav>
@@ -114,7 +197,15 @@
       <h1>SSC Learning Portal</h1>
       <p>Class 9–10 | MATH BY WAHID</p>
       <p>Learn • Practice • Achieve</p>
+
+      <a href="index.html" class="home-btn">← Back to Home</a>
     </section>
+
+    <h2 class="section-heading">SSC Learning Resources</h2>
+
+    <p style="text-align:center; color:#667085;">
+      Choose your learning materials and start preparing.
+    </p>
 
     <section class="ssc-options">
 
@@ -122,45 +213,62 @@
         <div class="symbol">📚</div>
         <h2>PDF Notes</h2>
         <p>Books, notes and learning materials.</p>
-        <button onclick="openSection('pdfSection')">Explore PDFs</button>
+        <button onclick="openSection('pdfSection')">
+          Explore PDFs →
+        </button>
       </div>
 
       <div class="ssc-option">
         <div class="symbol">📝</div>
         <h2>Online Exams</h2>
         <p>Practice tests and model examinations.</p>
-        <button onclick="openSection('examSection')">Explore Exams</button>
+        <button onclick="openSection('examSection')">
+          Explore Exams →
+        </button>
       </div>
 
     </section>
 
     <section id="pdfSection" class="ssc-section hidden">
-      <h2>📚 PDF Notes</h2>
+
+      <h2>📚 Upload PDF Notes</h2>
 
       <label>PDF Title</label>
-      <input type="text" id="pdfTitle" placeholder="Enter PDF title">
+      <input type="text" id="pdfTitle"
+        placeholder="Enter PDF title">
 
       <label>Select PDF File</label>
-      <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+      <input type="file" id="pdfFile"
+        accept=".pdf,application/pdf">
 
-      <button class="ssc-btn" id="uploadPDF">Upload PDF</button>
+      <button class="ssc-btn" id="uploadPDF">
+        Upload PDF
+      </button>
 
       <p id="pdfMessage"></p>
+
       <div id="pdfList"></div>
+
     </section>
 
     <section id="examSection" class="ssc-section hidden">
-      <h2>📝 Online Exams</h2>
+
+      <h2>📝 Add Online Exam</h2>
 
       <label>Exam Title</label>
-      <input type="text" id="examTitle" placeholder="Enter exam title">
+      <input type="text" id="examTitle"
+        placeholder="Enter exam title">
 
       <label>Exam Link</label>
-      <input type="url" id="examLink" placeholder="https://example.com">
+      <input type="url" id="examLink"
+        placeholder="https://example.com">
 
-      <button class="ssc-btn" id="addExam">Add Exam Link</button>
+      <button class="ssc-btn" id="addExam">
+        Add Exam Link
+      </button>
 
       <div id="examList"></div>
+
     </section>
 
   </main>
@@ -169,7 +277,7 @@
     <p>© 2026 MATH BY WAHID. All Rights Reserved.</p>
   </footer>
 
-  <script src="js/ssc.js"></script>
+  <script src="ssc.js"></script>
 
   <script>
     function openSection(id) {
